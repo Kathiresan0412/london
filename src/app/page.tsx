@@ -1,7 +1,9 @@
 "use client";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import Header from "@/components/Header";
+import FixedHolidayDecor from "@/components/FixedHolidayDecor";
 import PostcodeSearch from "@/components/PostcodeSearch";
 import StoreList from "@/components/StoreList";
 import { stores as sourceStores } from "@/lib/stores";
@@ -47,15 +49,18 @@ export default function Home(){
   finally{setLoading(false);}
  }
  const mapCenter=useMemo<[number,number]>(()=>center,[center]);
+ const snowflakes=Array.from({length:30},(_,i)=><span key={i} style={{left:`${(i*37)%100}%`,animationDuration:`${9+(i%9)}s`,animationDelay:`-${(i*13)%18}s`,fontSize:`${9+(i%8)}px`}}>❄</span>);
  function focusStore(id:number){setSelectedId(id);const found=allStores.find(s=>s.id===id);if(found?.latitude!==null&&found?.latitude!==undefined&&found.longitude!==null){setCenter([found.latitude,found.longitude]);document.getElementById("map")?.scrollIntoView({behavior:"smooth",block:"center"});}}
  return <main id="top">
+  <div className="snowfall" aria-hidden="true">{snowflakes}</div>
+  <FixedHolidayDecor/>
   <Header/>
   <section className="hero" id="find"><div className="hero-inner">
    <div className="eyebrow"><span/> YOUR NEIGHBOURHOOD, MADE FRESH</div>
    <h1>Premier shops.<br/><em>Closer to home.</em></h1>
    <p className="hero-copy">Find Premier shops around you. Everyday essentials and friendly local service are just around the corner.</p>
     <div className="search-wrap"><PostcodeSearch onSearch={search} loading={loading||!locationsReady} loadingText={locationsReady?"Searching":"Loading stores"}/><span className="search-hint">Try your postcode to find nearby stores</span>{message&&<p className={`search-message ${message.startsWith("Enter")||message.startsWith("We couldn’t")||message.startsWith("Postcode")?"is-error":""}`} role="status">{message}</p>}</div>
-  </div><div className="hero-art" aria-hidden="true"><div className="sun-disc"/><div className="art-leaf leaf-one"/><div className="art-leaf leaf-two"/><div className="art-bag"><span>P</span><i/><b/></div><div className="art-orange"/><div className="art-spark spark-one">✳</div><div className="art-spark spark-two">✳</div><div className="art-caption">Your local shop<br/>around the corner.</div></div>
+  </div><div className="hero-art" aria-hidden="true"><Image className="hero-art-image" src="/christmas-hero-art.png" alt="" width={796} height={556} priority/></div>
   </section>
   <section className="locator-section"><div className="section-heading"><div><div className="eyebrow dark"><span/> FIND YOUR NEAREST</div><h2>Premier shops, <em>nearby.</em></h2></div><span className="stores-count">{visibleStores.length} {visibleStores.length===1?"store":"stores"}</span></div>
    <div className="map-shell" id="map"><div className="map-label"><span className="map-label-dot"/> STORE MAP</div><StoreMap stores={visibleStores} selectedId={selectedId} center={mapCenter}/><div className="map-note"><span>i</span> {visibleStores.some(s=>s.latitude!==null)?"Tap a marker to see store details":"Store locations appear here when coordinates are available."}</div></div>
