@@ -1,0 +1,8 @@
+[
+  {"id":1,"name":"Grocery Store","category":"Grocery","postcode":"LL34 6UB","address":"","phone":"","latitude":null,"longitude":null,"openingHours":"","description":""},
+  {"id":2,"name":"Grocery Store","category":"Grocery","postcode":"LL65 1AU","address":"","phone":"","latitude":null,"longitude":null,"openingHours":"","description":""},
+  {"id":3,"name":"Grocery Store","category":"Grocery","postcode":"LL48 6BN","address":"","phone":"","latitude":null,"longitude":null,"openingHours":"","description":""},
+  {"id":4,"name":"Grocery Store","category":"Grocery","postcode":"LL55 2AB","address":"","phone":"","latitude":null,"longitude":null,"openingHours":"","description":""},
+  {"id":5,"name":"Grocery Store","category":"Grocery","postcode":"LL54 6PL","address":"","phone":"","latitude":null,"longitude":null,"openingHours":"","description":""},
+  {"id":6,"name":"Grocery Store","category":"Grocery","postcode":"LL34 6DA","address":"","phone":"","latitude":null,"longitude":null,"openingHours":"","description":""}
+]

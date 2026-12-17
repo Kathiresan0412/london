@@ -1,0 +1,1 @@
+export default function Header(){return <header className="site-header"><a className="brand" href="#top"><span className="brand-mark">g</span><span>good<span className="brand-light">grocer</span></span></a><nav><a href="#find">Find a store</a><a href="#about">About</a></nav><a className="header-cta" href="#find">Find your local <span>↗</span></a></header>}
