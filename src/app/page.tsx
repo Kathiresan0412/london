@@ -51,13 +51,14 @@ export default function Home(){
  }
  function useLocation(){
   setLocationPrompt(false);setLoading(true);setMessage("");
+  if(!locationsReady){setLoading(false);setMessage("Store locations are still loading. Please try again in a moment.");return;}
   if(!navigator.geolocation){setLoading(false);setMessage("Location isn’t available in this browser. You can search by postcode instead.");return;}
   navigator.geolocation.getCurrentPosition(({coords})=>{
    const origin={latitude:coords.latitude,longitude:coords.longitude};
    const ranked=allStores.map(store=>({...store,distance:store.latitude!==null&&store.longitude!==null?distanceInKm(origin,{latitude:store.latitude,longitude:store.longitude}):Infinity})).filter(store=>Number.isFinite(store.distance)).sort((a,b)=>a.distance-b.distance);
    setCenter([origin.latitude,origin.longitude]);setVisibleStores(ranked);setSelectedId(null);setSearched(true);setLoading(false);
    setMessage(ranked.length?`${ranked.length} stores found, ordered by distance from your location.`:"We couldn’t find any stores near your location yet.");
-  },error=>{setLoading(false);setMessage(error.code===1?"Location permission was denied. You can allow it in your browser settings or search by postcode.":"We couldn’t get your location. Please try again or search by postcode.");},{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
+  },error=>{setLoading(false);setMessage(error.code===1?"Location permission was denied. You can allow it in your browser settings or search by postcode.":"We couldn’t get your location. Please try again or search by postcode.");},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
  }
  const mapCenter=useMemo<[number,number]>(()=>center,[center]);
  const snowflakes=Array.from({length:30},(_,i)=><span key={i} style={{left:`${(i*37)%100}%`,animationDuration:`${9+(i%9)}s`,animationDelay:`-${(i*13)%18}s`,fontSize:`${9+(i%8)}px`}}>❄</span>);
@@ -76,7 +77,7 @@ export default function Home(){
   </section>
   <section className="locator-section"><div className="section-heading"><div><div className="eyebrow dark"><span/> FIND YOUR NEAREST</div><h2>Premier shops, <em>nearby.</em></h2></div><span className="stores-count">{visibleStores.length} {visibleStores.length===1?"store":"stores"}</span></div>
    <div className="map-shell" id="map"><div className="map-label"><span className="map-label-dot"/> STORE MAP</div><StoreMap stores={visibleStores} selectedId={selectedId} center={mapCenter}/><div className="map-note"><span>i</span> {visibleStores.some(s=>s.latitude!==null)?"Tap a marker to see store details":"Store locations appear here when coordinates are available."}</div></div>
-   <div className="list-heading"><div><h2>{searched?"Stores near you":"Our stores"}</h2><p>{searched?"Sorted by distance from your postcode.":"Explore your local Premier shops."}</p></div><span className="list-decoration">✳</span></div>
+   <div className="list-heading"><div><h2>{searched?"Stores near you":"Our stores"}</h2><p>{searched?"Sorted by straight-line distance from your search location.":"Explore your local Premier shops."}</p></div><span className="list-decoration">✳</span></div>
    {visibleStores.length?<StoreList stores={visibleStores} onMap={focusStore}/>:<div className="empty-state"><span className="empty-icon">⌖</span><h3>{searched?"No stores to show just yet":"Finding your local stores"}</h3><p>{searched?message||"Try another postcode to explore nearby." :"Store postcodes are being located. Search above to find the closest ones."}</p></div>}
   </section>
   <section className="about-strip" id="about"><span className="about-symbol">✳</span><div><span className="eyebrow dark">LOCAL SHOPS, LOCAL PEOPLE</span><p>Find your nearby Premier shop for everyday essentials and local service.</p></div><a href="#find">Find a store ↑</a></section>
