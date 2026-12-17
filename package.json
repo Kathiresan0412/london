@@ -1,5 +1,5 @@
 {
-  "name": "grocery-store-locator",
+  "name": "off licence-store-locator",
   "version": "1.0.0",
   "private": true,
   "scripts": {"dev": "next dev", "build": "next build", "start": "next start"},

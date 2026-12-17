@@ -1,6 +1,6 @@
-# Project: Grocery Store Locator
+# Project: Off Licence Store Locator
 
-Build a modern, responsive Grocery Store Locator web application using Next.js.
+Build a modern, responsive Off Licence Store Locator web application using Next.js.
 
 ## 1. Project Requirements
 
@@ -17,9 +17,9 @@ Build a modern, responsive Grocery Store Locator web application using Next.js.
 
 ## 2. Main Objective
 
-Create a public-facing grocery store locator where customers can find grocery shops using their UK postcodes.
+Create a public-facing off licence store locator where customers can find off licence shops using their UK postcodes.
 
-The application should display grocery stores on an interactive map and provide essential shop information.
+The application should display off licence stores on an interactive map and provide essential shop information.
 
 ## 3. Static Store Data
 
@@ -41,8 +41,8 @@ Each store should have the following structure:
 ```json
 {
   "id": 1,
-  "name": "Grocery Store",
-  "category": "Grocery",
+  "name": "Off Licence Store",
+  "category": "Off Licence",
   "postcode": "LL34 6UB",
   "address": "",
   "phone": "",
@@ -64,7 +64,7 @@ Important:
 
 Implement an interactive map with:
 
-- Display all available grocery store locations.
+- Display all available off licence store locations.
 - Show a marker for each store.
 - Clicking a marker should open a popup.
 - Popup should display store name, postcode and phone number.
@@ -93,7 +93,7 @@ Keep store records static in JSON. External geocoding is only for resolving coor
 Below the map, display store cards containing:
 
 - Store name
-- Grocery category
+- Off Licence category
 - Full address
 - Postcode
 - Contact number
@@ -106,7 +106,7 @@ Hide fields that are not available.
 
 ## 7. UI/UX Design
 
-Design a clean, professional grocery store locator.
+Design a clean, professional off licence store locator.
 
 Design requirements:
 - Modern and minimal interface.
@@ -171,13 +171,13 @@ Requirements:
 
 ## Final Expected Result
 
-Deliver a fully functional grocery store locator website.
+Deliver a fully functional off licence store locator website.
 
 Customers should be able to:
 
 1. Open the website.
 2. Search using a UK postcode.
-3. Find grocery stores.
+3. Find off licence stores.
 4. View store details.
 5. See store locations on an interactive map.
 6. Contact shops by phone.

@@ -28,6 +28,7 @@ export default function Home(){
  const [selectedId,setSelectedId]=useState<number|null>(null);
  const [center,setCenter]=useState<[number,number]>([53.1,-4.1]);
  const [searched,setSearched]=useState(false);
+ const [locationPrompt,setLocationPrompt]=useState(false);
  useEffect(()=>{let active=true;
   Promise.allSettled(sourceStores.map(async store=>({store,geo:await geocode(store.postcode)}))).then(results=>{
    if(!active)return;
@@ -48,13 +49,24 @@ export default function Home(){
   }catch(error){setVisibleStores([]);setSearched(true);setMessage(error instanceof Error?error.message:"Something went wrong. Please try again.");}
   finally{setLoading(false);}
  }
+ function useLocation(){
+  setLocationPrompt(false);setLoading(true);setMessage("");
+  if(!navigator.geolocation){setLoading(false);setMessage("Location isn’t available in this browser. You can search by postcode instead.");return;}
+  navigator.geolocation.getCurrentPosition(({coords})=>{
+   const origin={latitude:coords.latitude,longitude:coords.longitude};
+   const ranked=allStores.map(store=>({...store,distance:store.latitude!==null&&store.longitude!==null?distanceInKm(origin,{latitude:store.latitude,longitude:store.longitude}):Infinity})).filter(store=>Number.isFinite(store.distance)).sort((a,b)=>a.distance-b.distance);
+   setCenter([origin.latitude,origin.longitude]);setVisibleStores(ranked);setSelectedId(null);setSearched(true);setLoading(false);
+   setMessage(ranked.length?`${ranked.length} stores found, ordered by distance from your location.`:"We couldn’t find any stores near your location yet.");
+  },error=>{setLoading(false);setMessage(error.code===1?"Location permission was denied. You can allow it in your browser settings or search by postcode.":"We couldn’t get your location. Please try again or search by postcode.");},{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
+ }
  const mapCenter=useMemo<[number,number]>(()=>center,[center]);
  const snowflakes=Array.from({length:30},(_,i)=><span key={i} style={{left:`${(i*37)%100}%`,animationDuration:`${9+(i%9)}s`,animationDelay:`-${(i*13)%18}s`,fontSize:`${9+(i%8)}px`}}>❄</span>);
  function focusStore(id:number){setSelectedId(id);const found=allStores.find(s=>s.id===id);if(found?.latitude!==null&&found?.latitude!==undefined&&found.longitude!==null){setCenter([found.latitude,found.longitude]);document.getElementById("map")?.scrollIntoView({behavior:"smooth",block:"center"});}}
  return <main id="top">
   <div className="snowfall" aria-hidden="true">{snowflakes}</div>
   <FixedHolidayDecor/>
-  <Header/>
+  <Header onUseLocation={()=>setLocationPrompt(true)}/>
+  {locationPrompt&&<div className="location-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setLocationPrompt(false);}}><section className="location-dialog" role="dialog" aria-modal="true" aria-labelledby="location-title"><button className="location-close" aria-label="Close" onClick={()=>setLocationPrompt(false)}>×</button><span className="location-mark" aria-hidden="true">⌖</span><h2 id="location-title">Find shops near you</h2><p>Use your device location to show Premier shops closest to you. Your browser will ask for permission, and your location stays on this device.</p><button className="location-allow" onClick={useLocation}>Use my location</button><button className="location-cancel" onClick={()=>setLocationPrompt(false)}>Maybe later</button></section></div>}
   <section className="hero" id="find"><div className="hero-inner">
    <div className="eyebrow"><span/> YOUR NEIGHBOURHOOD, MADE FRESH</div>
    <h1>Premier shops.<br/><em>Closer to home.</em></h1>
